@@ -1,22 +1,31 @@
 {
   "C_Cpp.intelliSenseEngine": "default",
-  "idf.openOcdConfigs": [
-    "board/esp32c6-builtin.cfg"
-  ],
-  "idf.port": "/dev/tty.usbserial-110",
-  "idf.flashType": "UART",
-  "idf.customExtraVars": {
-    "OPENOCD_SCRIPTS": "/Users/jrsarath/.espressif/tools/openocd-esp32/v0.12.0-esp32-20241016/openocd-esp32/share/openocd/scripts",
-    "ESP_ROM_ELF_DIR": "/Users/jrsarath/.espressif/tools/esp-rom-elfs/20240305/",
-    "IDF_TARGET": "esp32c6"
+  "idf.extensionActivationMode": "always",
+  "cmake.configureOnOpen": false,
+  "cmake.configureOnEdit": false,
+  "cmake.automaticReconfigure": false,
+  "cmake.autoSelectActiveFolder": false,
+  "cmake.options.advanced": {
+    "build": {
+      "statusBarVisibility": "inherit",
+      "inheritDefault": "hidden"
+    },
+    "launch": {
+      "statusBarVisibility": "inherit",
+      "inheritDefault": "hidden"
+    },
+    "debug": {
+      "statusBarVisibility": "inherit",
+      "inheritDefault": "hidden"
+    }
   },
-  "clangd.path": "/Users/jrsarath/.espressif/tools/esp-clang/esp-19.1.2_20250312/esp-clang/bin/clangd",
+  "clangd.path": "/Users/jrsarath/.espressif/tools/esp-clangd/esp-21.1.3_20260408/esp-clangd/bin/clangd",
   "clangd.arguments": [
     "--background-index",
-    "--query-driver=/Users/jrsarath/.espressif/tools/riscv32-esp-elf/esp-14.2.0_20241119/riscv32-esp-elf/bin/riscv32-esp-elf-gcc",
+    "--query-driver=**",
     "--compile-commands-dir=/Users/jrsarath/Documents/GitHub/Aura-Control/build"
   ],
-  "idf.espIdfPath": "/Users/jrsarath/esp/v5.5.1/esp-idf",
-  "idf.toolsPath": "/Users/jrsarath/.espressif",
-  "idf.pythonInstallPath": "/opt/homebrew/bin/python3"
+  "idf.currentSetup": "/Users/jrsarath/.espressif/v6.1.1/esp-idf",
+  "idf.port": "/dev/tty.usbserial-210",
+  "idf.flashType": "UART"
 }

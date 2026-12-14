@@ -26,12 +26,14 @@ struct plug {
     gpio_num_t output_gpio_pin;
     gpio_num_t input_gpio_pin;
 };
+typedef void *driver_handle;
 struct plug_unit_endpoint {
     uint16_t endpoint_id;
     gpio_num_t output_gpio_pin;
     gpio_num_t input_gpio_pin;
+    driver_handle input_button_handle;
+    int8_t last_input_level;
 };
-typedef void *driver_handle;
 
 /**
  * @brief Start a non-blocking identification pulse on the physical switch.

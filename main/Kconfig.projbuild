@@ -1,134 +1,106 @@
 menu "Switch Configuration"
 
-    menu "Switch 1"
-        config SWITCH_1_INPUT_PIN
-            int "GPIO Pin for Switch 1 input"
-            default 4
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 1. Default is 4.
+    config SWITCH_GPIO_PIN_MAX
+        int
+        default 21 if IDF_TARGET_ESP32C2
+        default 21 if IDF_TARGET_ESP32C3
+        default 27 if IDF_TARGET_ESP32H2
+        default 30 if IDF_TARGET_ESP32C6
+        default 39 if IDF_TARGET_ESP32
+        default 46 if IDF_TARGET_ESP32S2
+        default 48 if IDF_TARGET_ESP32S3
+        default 54 if IDF_TARGET_ESP32P4
+        default 54
 
-        config SWITCH_1_OUTPUT_PIN
-            int "GPIO Pin for Switch 1 output"
-            default 12
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 1. Default is 12.
+    comment "GPIOs are target-limited; check board reservations and output capability"
+
+    menu "Switch Input GPIOs"
+        config SWITCH_1_INPUT_PIN
+            int "Switch 1 input GPIO"
+            default 4
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_2_INPUT_PIN
+            int "Switch 2 input GPIO"
+            default 5
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_3_INPUT_PIN
+            int "Switch 3 input GPIO"
+            default 6
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_4_INPUT_PIN
+            int "Switch 4 input GPIO"
+            default 7
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_5_INPUT_PIN
+            int "Switch 5 input GPIO"
+            default 3
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_6_INPUT_PIN
+            int "Switch 6 input GPIO"
+            default 2
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_7_INPUT_PIN
+            int "Switch 7 input GPIO"
+            default 10
+            range 0 SWITCH_GPIO_PIN_MAX
+
+        config SWITCH_8_INPUT_PIN
+            int "Switch 8 input GPIO"
+            default 11
+            range 0 SWITCH_GPIO_PIN_MAX
     endmenu
 
-    menu "Switch 2"
-        config SWITCH_2_INPUT_PIN
-            int "GPIO Pin for Switch 2 input"
-            default 5
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 2. Default is 5.
+    menu "Switch Output GPIOs"
+        config SWITCH_1_OUTPUT_PIN
+            int "Switch 1 output GPIO"
+            default 12
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_2_OUTPUT_PIN
-            int "GPIO Pin for Switch 2 output"
+            int "Switch 2 output GPIO"
             default 13
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 2. Default is 13.
-    endmenu
-
-    menu "Switch 3"
-        config SWITCH_3_INPUT_PIN
-            int "GPIO Pin for Switch 3 input"
-            default 6
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 3. Default is 6.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_3_OUTPUT_PIN
-            int "GPIO Pin for Switch 3 output"
+            int "Switch 3 output GPIO"
             default 18
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 3. Default is 18.
-    endmenu
-
-    menu "Switch 4"
-        config SWITCH_4_INPUT_PIN
-            int "GPIO Pin for Switch 4 input"
-            default 7
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 4. Default is 7.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_4_OUTPUT_PIN
-            int "GPIO Pin for Switch 4 output"
+            int "Switch 4 output GPIO"
             default 19
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 4. Default is 19.
-    endmenu
-
-    menu "Switch 5"
-        config SWITCH_5_INPUT_PIN
-            int "GPIO Pin for Switch 5 input"
-            default 3
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 5. Default is 3.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_5_OUTPUT_PIN
-            int "GPIO Pin for Switch 5 output"
+            int "Switch 5 output GPIO"
             default 20
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 5. Default is 20.
-    endmenu
-
-    menu "Switch 6"
-        config SWITCH_6_INPUT_PIN
-            int "GPIO Pin for Switch 6 input"
-            default 2
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 6. Default is 2.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_6_OUTPUT_PIN
-            int "GPIO Pin for Switch 6 output"
+            int "Switch 6 output GPIO"
             default 21
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 6. Default is 21.
-    endmenu
-
-    menu "Switch 7"
-        config SWITCH_7_INPUT_PIN
-            int "GPIO Pin for Switch 7 input"
-            default 10
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 7. Default is 10.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_7_OUTPUT_PIN
-            int "GPIO Pin for Switch 7 output"
+            int "Switch 7 output GPIO"
+            default 0 if IDF_TARGET_ESP32C2 || IDF_TARGET_ESP32C3
             default 22
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 7. Default is 22.
-    endmenu
-
-    menu "Switch 8"
-        config SWITCH_8_INPUT_PIN
-            int "GPIO Pin for Switch 8 input"
-            default 11
-            range 0 39
-            help
-                The GPIO pin number for the input of Switch 8. Default is 11.
+            range 0 SWITCH_GPIO_PIN_MAX
 
         config SWITCH_8_OUTPUT_PIN
-            int "GPIO Pin for Switch 8 output"
+            int "Switch 8 output GPIO"
+            default 1 if IDF_TARGET_ESP32C2 || IDF_TARGET_ESP32C3
             default 23
-            range 0 39
-            help
-                The GPIO pin number for the output of Switch 8. Default is 23.
+            range 0 SWITCH_GPIO_PIN_MAX
     endmenu
 
-    menu "Other"
+    menu "Switch Behavior"
         choice
             prompt "Switch Input Mode"
             default SWITCH_INPUT_MODE_TOGGLE
@@ -141,13 +113,13 @@ menu "Switch Configuration"
             config SWITCH_INPUT_MODE_PUSHBUTTON
                 bool "Pushbutton"
         endchoice
+    endmenu
 
+    menu "Indicator LED"
         config GPIO_INDICATOR_LED
-            int "GPIO Pin for Indicator LED"
+            int "Indicator LED GPIO"
             default 2
-            range 0 39
-            help
-                The GPIO pin number for the onboard or external indicator LED. Default is 2.
+            range 0 SWITCH_GPIO_PIN_MAX
     endmenu
 
 endmenu
