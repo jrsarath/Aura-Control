@@ -368,12 +368,22 @@ esp_err_t create_plug(plug* plug, node_t* node) {
 
     plug_unit_endpoint *unit = &plug_unit_list[configured_plugs];
 
-    on_off_plug_in_unit::config_t config;
+    mounted_on_off_control::config_t config;
     config.on_off.on_off = DEFAULT_POWER;
-    endpoint_t *endpoint = on_off_plug_in_unit::create(node, &config, ENDPOINT_FLAG_NONE, unit);
+    endpoint_t *endpoint = mounted_on_off_control::create(node, &config, ENDPOINT_FLAG_NONE, unit);
     if (!endpoint) {
         ESP_LOGE(TAG, "Matter endpoint creation failed");
         return ESP_FAIL;
+    }
+
+    // Add On/Off Plug-in Unit (0x010A) as a Matter 1.4 spec-recommended subset
+    // device type so pre-1.4 controllers fall back cleanly instead of showing unsupported.
+    esp_err_t subset_err = endpoint::add_device_type(
+        endpoint,
+        on_off_plug_in_unit::get_device_type_id(),
+        on_off_plug_in_unit::get_device_type_version());
+    if (subset_err != ESP_OK) {
+        ESP_LOGW(TAG, "Failed to add on_off_plug_in_unit subset device type (err=%d)", subset_err);
     }
 
     // GPIO pin Initialization
